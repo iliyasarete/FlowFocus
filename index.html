@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowFocus — Pomodoro, Tasks, Habits & Notes</title><meta name="description" content="Your personal productivity OS: focus timer, kanban board, habit streaks and quick notes. All saved locally.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>"></head>
+<body>
+<header><div class="logo">🌊 Flow<span>Focus</span></div><div class="hdr-stats"><span id="focusToday">🎯 0 min focused today</span><span id="streakHdr">🔥 0-day streak</span></div></header>
+<main>
+<section class="hero"><h1 id="greet">Good day 👋</h1><p id="dateLine"></p>
+<div class="quote" id="quote"></div></section>
+
+<div class="grid">
+<!-- POMODORO -->
+<div class="card pomodoro">
+<div class="tabs-pom"><button data-pom="focus" class="active">🎯 Focus 25m</button><button data-pom="short">☕ Break 5m</button><button data-pom="long">🌿 Long 15m</button></div>
+<div class="ring-wrap"><svg viewBox="0 0 200 200"><circle class="ring-bg" cx="100" cy="100" r="88"/><circle id="ring" cx="100" cy="100" r="88"/></svg>
+<div class="ring-text"><div id="pomTime">25:00</div><div id="pomLabel" class="muted">Ready to focus?</div></div></div>
+<div class="row"><button id="pomStart" class="primary">▶ Start</button><button id="pomReset" class="ghost">↺ Reset</button><button id="pomSkip" class="ghost">Skip ⏭</button></div>
+<p class="muted center">Sessions today: <b id="sessToday" style="color:#fff">0</b> · Total focus: <b id="focusTotal" style="color:#fff">0 min</b></p>
+<label>Task you're focusing on <input id="pomTask" placeholder="e.g. Study chapter 4"></label>
+</div>
+
+<!-- GOALS + HABITS -->
+<div class="col">
+<div class="card"><h3>🎯 Today's Top 3</h3><div id="top3"></div>
+<form id="top3Form"><input id="top3Input" placeholder="Add a goal for today…" maxlength="90"><button class="primary">＋</button></form></div>
+<div class="card"><h3>🔥 Habit Streaks</h3><div id="habits"></div>
+<form id="habitForm"><input id="habitInput" placeholder="New habit — e.g. Read 10 pages" maxlength="60"><button class="primary">＋</button></form>
+<p class="muted">Tick today, come back tomorrow — streaks grow. Miss a day? Start again, no shame. 💪</p></div>
+</div>
+</div>
+
+<!-- KANBAN -->
+<section class="card"><div class="row between"><h3>📋 Task Board</h3><span class="muted" id="boardStats"></span></div>
+<form id="taskForm"><input id="taskInput" placeholder="New task… (try: 'Build my GitHub portfolio ✨')" maxlength="120">
+<select id="taskPri"><option value="low">🟢 Low</option><option value="med" selected>🟡 Medium</option><option value="high">🔴 High</option></select><button class="primary">Add task</button></form>
+<div class="board">
+<div class="colk" data-col="todo"><h4>📥 To Do <span id="c-todo"></span></h4><div class="lane" id="lane-todo"></div></div>
+<div class="colk" data-col="doing"><h4>⚙️ Doing <span id="c-doing"></span></h4><div class="lane" id="lane-doing"></div></div>
+<div class="colk" data-col="done"><h4>✅ Done <span id="c-done"></span></h4><div class="lane" id="lane-done"></div></div>
+</div><p class="muted center">Drag cards between columns · click ✓ to finish · ✕ to delete</p></section>
+
+<!-- NOTES + WEEK -->
+<div class="grid2">
+<section class="card"><h3>📝 Quick Notes</h3>
+<textarea id="noteText" rows="3" placeholder="Capture a thought before it flies away…"></textarea>
+<button class="primary" id="noteAdd">Pin note</button><div id="notes"></div></section>
+<section class="card"><h3>📅 This Week</h3><div id="week"></div>
+<h3 style="margin-top:20px">📈 Focus this week</h3><canvas id="weekChart" width="440" height="150"></canvas></section>
+</div>
+</main>
+<footer>Made with ❤️ by <a href="https://github.com/iliyasarete" target="_blank">@iliyasarete</a> · FlowFocus · MIT · Everything stays in your browser (localStorage).</footer>
+<div id="toast"></div><script src="script.js"></script></body></html>
