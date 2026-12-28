@@ -1,5 +1,10 @@
 # 🌊 FlowFocus — Personal Productivity OS
 
+<div align="center">
+<img src="assets/demo.svg" alt="FlowFocus — animated demo" width="100%"/>
+</div>
+
+
 > Pomodoro timer + task board + habit streaks + notes. Everything in one calm page, saved on your device.
 
 **▶ Live demo:** enable GitHub Pages (Settings → Pages → `/root`) or open `index.html`.
